@@ -9,6 +9,7 @@ import Image from "next/image";
 import Transcript from "./components/Transcript";
 import Events from "./components/Events";
 import BottomToolbar from "./components/BottomToolbar";
+import ScreenContextPanel from "./components/ScreenContextPanel";
 
 // Types
 import { SessionStatus } from "@/app/types";
@@ -527,6 +528,7 @@ function App() {
         />
 
         <Events isExpanded={isEventsPaneExpanded} />
+        <ScreenContextPanel connected={sessionStatus === "CONNECTED"} sendEvent={sendEvent} />
       </div>
 
       <BottomToolbar
