@@ -59,7 +59,7 @@ export function useRealtimeSession(callbacks: RealtimeSessionCallbacks = {}) {
         break;
       }
       default: {
-        logServerEvent(event);
+        logServerEvent({ type: event.type });
         break;
       } 
     }

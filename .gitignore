@@ -40,3 +40,15 @@ yarn-error.log*
 next-env.d.ts
 todo.md
 
+
+# Local secrets and demo artifacts
+.env.*
+!.env.sample
+!.env.example
+*.key
+*.p12
+*.pfx
+/screenshots/
+/case-summaries/
+/public/screenshots/
+/public/case-summaries/
