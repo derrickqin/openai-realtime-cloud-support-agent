@@ -10,6 +10,8 @@ import Transcript from "./components/Transcript";
 import Events from "./components/Events";
 import BottomToolbar from "./components/BottomToolbar";
 import ScreenContextPanel from "./components/ScreenContextPanel";
+import CaseSummaryPanel from "./components/CaseSummaryPanel";
+import { cloudSupportScenario } from "./agentConfigs/cloudSupport";
 
 // Types
 import { SessionStatus } from "@/app/types";
@@ -31,6 +33,7 @@ import { simpleHandoffScenario } from "@/app/agentConfigs/simpleHandoff";
 
 // Map used by connect logic for scenarios defined via the SDK.
 const sdkScenarioMap: Record<string, RealtimeAgent[]> = {
+  cloudSupport: cloudSupportScenario,
   simpleHandoff: simpleHandoffScenario,
   customerServiceRetail: customerServiceRetailScenario,
   chatSupervisor: chatSupervisorScenario,
@@ -213,7 +216,7 @@ function App() {
           reorderedAgents.unshift(agent);
         }
 
-        const companyName = agentSetKey === 'customerServiceRetail'
+        const companyName = agentSetKey === 'cloudSupport' ? 'Cloud Support Demo' : agentSetKey === 'customerServiceRetail'
           ? customerServiceRetailCompanyName
           : chatSupervisorCompanyName;
         const guardrail = createModerationGuardrail(companyName);
@@ -528,7 +531,10 @@ function App() {
         />
 
         <Events isExpanded={isEventsPaneExpanded} />
-        <ScreenContextPanel connected={sessionStatus === "CONNECTED"} sendEvent={sendEvent} />
+        <div className="w-64 shrink-0 overflow-y-auto">
+          <ScreenContextPanel connected={sessionStatus === "CONNECTED"} sendEvent={sendEvent} />
+          <CaseSummaryPanel />
+        </div>
       </div>
 
       <BottomToolbar
